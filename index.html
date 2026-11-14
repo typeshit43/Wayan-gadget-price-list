@@ -683,7 +683,7 @@
       const checkedBoxes = calcCheckboxes.querySelectorAll("input[type='checkbox']:checked");
       
       let total = 0;
-      let selectedNames = [];
+      let itemDetails = [];
 
       checkedBoxes.forEach(cb => {
         const pIdx = parseInt(cb.value, 10);
@@ -692,7 +692,8 @@
           let clean = parseInt(valStr.replace(/\./g, ""), 10);
           if (!isNaN(clean)) {
             total += clean;
-            selectedNames.push(PARTS[pIdx]);
+            let formattedItemPrice = clean.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            itemDetails.push(`${PARTS[pIdx]} (${formattedItemPrice}k)`);
           }
         }
       });
@@ -702,10 +703,10 @@
       const resultDisplay = document.getElementById("calcResultDisplay");
 
       resRow.style.display = "flex";
-      if (selectedNames.length > 0) {
-        summaryText.textContent = `iPhone ${row.type} (${selectedNames.length} item: ${selectedNames.join(", ")})`;
+      if (itemDetails.length > 0) {
         let formattedTotal = total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-        resultDisplay.textContent = `RP ${formattedTotal}.000`;
+        summaryText.textContent = `iPhone ${row.type}: ${itemDetails.join(" + ")}`;
+        resultDisplay.textContent = `= RP ${formattedTotal}.000`;
       } else {
         summaryText.textContent = `iPhone ${row.type}: Belum ada spare part yang dicentang atau kosong.`;
         resultDisplay.textContent = "RP 0";
@@ -846,3 +847,4 @@
   </script>
 </body>
 </html>
+
