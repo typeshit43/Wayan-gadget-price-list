@@ -1,0 +1,9 @@
+{
+  "name": "Wayan Gadget Pricelist",
+  "short_name": "WayanGadget",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFEE00",
+  "theme_color": "#FFEE00",
+  "icons": []
+}
