@@ -1,7 +1,8 @@
 {
   "name": "Wayan Gadget Pricelist",
   "short_name": "WayanGadget",
-  "start_url": "./index.html",
+  "start_url": "/Wayan-gadget-price-list/",
+  "scope": "/Wayan-gadget-price-list/",
   "display": "standalone",
   "background_color": "#FFEE00",
   "theme_color": "#FFEE00",
